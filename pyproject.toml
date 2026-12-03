@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mail-oracle"
+version = "0.1.0"
+description = "Deterministic email-pattern inference, RFC 1035 mail-topology fingerprinting, company-alias arbitration and zero-false-verified contact QA gates."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Mark Lerner" }]
+keywords = ["email", "dns", "osint", "contact-enrichment", "spf", "dmarc", "mx"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+# The core (DNS topology, pattern oracle, alias arbiter, QA guards, receipts)
+# is standard-library only. Nothing here is required at runtime.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6.0"]
+
+[project.scripts]
+mail-oracle = "mail_oracle.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
