@@ -13,6 +13,13 @@ mail-oracle dns example.com
 
 ---
 
+
+## Demo Video
+
+[![Watch mail-oracle demo](assets/demo-poster.png)](assets/demo.mp4)
+
+*[Watch the 18-second demo video (MP4)](assets/demo.mp4)*
+
 ## The problem
 
 Email enrichment is where a pipeline quietly invents data. Four failure modes
