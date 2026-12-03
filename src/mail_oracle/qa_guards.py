@@ -171,7 +171,7 @@ def validate_linkedin_profile_url(url: str | None) -> LinkedInValidationResult:
     if is_sub:
         subdomain = host[: -len(".linkedin.com")]
         if "." in subdomain:
-            reason = (
+            reason: LinkedInRejectReason = (
                 "non_profile_linkedin_path"
                 if subdomain.split(".")[-1] in _LINKEDIN_DISALLOWED_SUBDOMAINS
                 else "malformed_url"

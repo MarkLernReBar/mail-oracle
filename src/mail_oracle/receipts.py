@@ -26,7 +26,7 @@ import json
 import math
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Literal
+from typing import Final, Literal
 
 __all__ = [
     "FRESHNESS_CACHED_FLAG_AMBIGUOUS",
@@ -50,15 +50,15 @@ MAX_RAW_PAYLOAD_BYTES = 64 * 1024
 MAX_PROVIDER_REQUEST_ID_LENGTH = 512
 RAW_PAYLOAD_PROVENANCE = "provider_sdk_decoded_http_json"
 
-FRESHNESS_UNCACHED_LOWER_BOUND = "gateway_observed_uncached_request_lower_bound"
-FRESHNESS_CACHED_NO_CHECK_TIME = "provider_cached_without_original_check_time"
-FRESHNESS_CACHED_FLAG_AMBIGUOUS = "cached_flag_missing_or_ambiguous_without_check_time"
-
 FreshnessBasis = Literal[
-    FRESHNESS_UNCACHED_LOWER_BOUND,
-    FRESHNESS_CACHED_NO_CHECK_TIME,
-    FRESHNESS_CACHED_FLAG_AMBIGUOUS,
+    "gateway_observed_uncached_request_lower_bound",
+    "provider_cached_without_original_check_time",
+    "cached_flag_missing_or_ambiguous_without_check_time",
 ]
+
+FRESHNESS_UNCACHED_LOWER_BOUND: Final[FreshnessBasis] = "gateway_observed_uncached_request_lower_bound"
+FRESHNESS_CACHED_NO_CHECK_TIME: Final[FreshnessBasis] = "provider_cached_without_original_check_time"
+FRESHNESS_CACHED_FLAG_AMBIGUOUS: Final[FreshnessBasis] = "cached_flag_missing_or_ambiguous_without_check_time"
 
 JsonValue = bool | int | float | str | None | list["JsonValue"] | dict[str, "JsonValue"]
 

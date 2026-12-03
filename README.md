@@ -43,6 +43,20 @@ independently testable functions.
 | `receipts.py` | Immutable, verbatim, hash-sealed verification receipts. |
 | `qa_guards.py` | Zero-dependency hard gates: LinkedIn profile URLs, person-name plausibility, split web-vs-mail domain binding, webmail/role classification. |
 
+## Pipeline at a glance
+
+```mermaid
+flowchart LR
+    A["CompanyAliasSet<br/>legal / DBA / alternate names + domains"]
+    B["DNS Mail Topology<br/>RFC 1035 UDP/TCP + DoH · RFC 7505 Null-MX fail-open"]
+    C["4-Tier Pattern Lattice<br/>provenance tiers + Rosetta Stone pairing"]
+    D["Catch-All Waterfall<br/>fv=0 primary → secondary verifiers"]
+    E["Sealed Receipts<br/>verbatim JSON + canonical SHA-256"]
+    F["QA Hard Gates<br/>LinkedIn / name / split-domain / role"]
+
+    A --> B --> C --> D --> E --> F
+```
+
 ## The zero-false-verified guarantee (`fv=0`)
 
 A mailbox is promoted to `verified` **only** by an explicit high-confidence

@@ -38,7 +38,7 @@ import urllib.parse
 import urllib.request
 from collections.abc import Awaitable, Callable, MutableMapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Literal
+from typing import Any, Literal, TypedDict
 
 from ._normalize import (
     DISPOSABLE_EMAIL_DOMAINS,
@@ -1021,6 +1021,21 @@ async def resolve_domain_mail_topology(
     return topo
 
 
+class _ResolveDomainMailTopologyKwargs(TypedDict):
+    """Typed keyword bundle for :func:`resolve_domain_mail_topology`.
+
+    Keeping the async call's keyword arguments in a ``TypedDict`` lets the sync
+    bridge forward them with ``**`` without widening every value to a union.
+    """
+
+    timeout: float
+    cache: MailTopologyCache | MutableMapping[str, Any] | None
+    resolver: DnsQueryCallable | None
+    allow_doh_fallback: bool
+    doh_url: str
+    nameservers: Sequence[str] | None
+
+
 def resolve_domain_mail_topology_sync(
     domain: str,
     *,
@@ -1042,14 +1057,14 @@ def resolve_domain_mail_topology_sync(
         if cached is not None:
             return cached
 
-    coro_kwargs = dict(
-        timeout=timeout,
-        cache=cache,
-        resolver=resolver,
-        allow_doh_fallback=allow_doh_fallback,
-        doh_url=doh_url,
-        nameservers=nameservers,
-    )
+    coro_kwargs: _ResolveDomainMailTopologyKwargs = {
+        "timeout": timeout,
+        "cache": cache,
+        "resolver": resolver,
+        "allow_doh_fallback": allow_doh_fallback,
+        "doh_url": doh_url,
+        "nameservers": nameservers,
+    }
     try:
         asyncio.get_running_loop()
         in_running_loop = True
